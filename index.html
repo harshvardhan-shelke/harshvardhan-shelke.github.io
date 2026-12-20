@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 
   <style>
     :root{
@@ -18,16 +18,16 @@
       --line:#2a0c10;
       --text:#f2f2f2;
       --muted:#9b9b9b;
-      --display:"Bungee", system-ui, sans-serif;
-      --body:"Space Grotesk", system-ui, sans-serif;
-      --mono:"JetBrains Mono", ui-monospace, monospace;
+      --display:"Orbitron", system-ui, sans-serif;
+      --body:"Chakra Petch", system-ui, sans-serif;
+      --mono:"Share Tech Mono", ui-monospace, monospace;
       --mx:50%;
       --my:30%;
     }
 
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{background:var(--black);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+    body{background:var(--black);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
     ::selection{background:var(--red);color:#000}
     a{color:var(--red);text-decoration:none}
     a:hover{text-decoration:underline}
@@ -60,20 +60,20 @@
     /* ---------- NAV ---------- */
     nav{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
     nav .container{display:flex;justify-content:space-between;align-items:center;height:60px}
-    .logo{font-family:var(--display);font-size:1.2rem;color:var(--text)}
+    .logo{font-family:var(--display);font-weight:900;font-size:1.1rem;color:var(--text);letter-spacing:.04em}
     .logo span{color:var(--red)}
-    nav ul{display:flex;gap:22px;list-style:none;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em}
+    nav ul{display:flex;gap:20px;list-style:none;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
     nav ul a{color:var(--muted)}
     nav ul a:hover{color:var(--red);text-decoration:none}
 
     /* ---------- HERO ---------- */
     .hero{min-height:88vh;display:flex;align-items:center;padding:60px 0 40px}
     .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-    .hud{font-family:var(--mono);font-size:.74rem;color:var(--red);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+    .hud{font-family:var(--mono);font-size:.8rem;color:var(--red);letter-spacing:.16em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
     .dot{width:8px;height:8px;background:var(--red);border-radius:50%;box-shadow:0 0 10px var(--red);animation:blink 1.4s infinite}
     @keyframes blink{50%{opacity:.15}}
 
-    h1.title{font-family:var(--display);font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;margin:20px 0 22px;text-transform:uppercase}
+    h1.title{font-family:var(--display);font-weight:900;font-size:clamp(2rem,5vw,3.7rem);line-height:1.05;margin:20px 0 22px;text-transform:uppercase;letter-spacing:.02em}
     .glitch{position:relative;display:inline-block}
     .glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%}
     .glitch::before{color:var(--red);clip-path:polygon(0 0,100% 0,100% 45%,0 45%);animation:g1 3s infinite steps(2)}
@@ -81,13 +81,17 @@
     @keyframes g1{0%,90%,100%{transform:translate(0)}92%{transform:translate(-6px,0)}94%{transform:translate(4px,0)}96%{transform:translate(0)}}
     @keyframes g2{0%,90%,100%{transform:translate(0)}91%{transform:translate(6px,0)}93%{transform:translate(-4px,0)}95%{transform:translate(0)}}
 
-    .intro{font-size:1.12rem;color:var(--muted);max-width:560px}
+    .intro{font-size:1.15rem;color:var(--muted);max-width:560px}
     .intro b{color:var(--text);font-weight:500}
+
+    .hero-counter{margin-top:28px;display:inline-flex;align-items:baseline;gap:14px;border-left:3px solid var(--red);padding:6px 0 6px 16px}
+    .hero-counter .num{font-family:var(--display);font-weight:900;font-size:2.6rem;color:var(--red);text-shadow:0 0 22px rgba(255,30,45,.5);line-height:1}
+    .hero-counter .lbl{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
 
     .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
     .btn{
       display:inline-flex;align-items:center;gap:8px;padding:12px 20px;
-      font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;
+      font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;
       border:1px solid var(--red);color:var(--text);
       clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
       transition:background .2s,color .2s,box-shadow .2s;
@@ -95,9 +99,6 @@
     .btn:hover{background:var(--red);color:#000;text-decoration:none;box-shadow:0 0 24px rgba(255,30,45,.5)}
     .btn.primary{background:var(--red);color:#000;font-weight:700}
     .btn.primary:hover{background:#fff;border-color:#fff}
-
-    .stats{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
-    .stats img{max-width:100%;height:auto;border:1px solid var(--line)}
 
     /* ---------- STAGE (hero scene) ---------- */
     .stage{
@@ -124,21 +125,21 @@
     .bubble{
       position:absolute;left:8%;top:60px;max-width:250px;
       background:#000;border:1px solid var(--red);padding:12px 14px;
-      font-family:var(--mono);font-size:.82rem;
+      font-family:var(--mono);font-size:.9rem;
       box-shadow:0 0 22px rgba(255,30,45,.25);
     }
     .bubble::after{content:"";position:absolute;right:-8px;bottom:14px;width:7px;height:7px;background:var(--red)}
     .bubble .p{color:var(--red)}
     .caret{display:inline-block;width:8px;height:14px;background:var(--red);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
 
-    .hud-tag{position:absolute;font-family:var(--mono);font-size:.68rem;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+    .hud-tag{position:absolute;font-family:var(--mono);font-size:.74rem;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
     .hud-tag.tl{top:14px;left:16px}
     .hud-tag.tr{top:14px;right:16px}
     .hud-tag.bl{bottom:80px;left:16px;color:var(--muted)}
 
     /* ---------- TICKER ---------- */
     .ticker{position:relative;z-index:2;overflow:hidden;white-space:nowrap;background:var(--red);color:#000;border-top:1px solid var(--red);border-bottom:1px solid var(--red)}
-    .ticker-track{display:inline-flex;animation:tick 24s linear infinite;padding:12px 0;font-family:var(--display);font-size:1.05rem;text-transform:uppercase}
+    .ticker-track{display:inline-flex;animation:tick 24s linear infinite;padding:12px 0;font-family:var(--display);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
     .ticker-track span{padding-right:40px}
     @keyframes tick{to{transform:translateX(-50%)}}
 
@@ -146,8 +147,8 @@
     section{padding:90px 0;position:relative}
     .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px}
     .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--red),transparent);margin-left:10px}
-    .sec-num{font-family:var(--mono);color:var(--red);font-size:.85rem}
-    h2.sec-title{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);text-transform:uppercase;line-height:1.1;white-space:nowrap}
+    .sec-num{font-family:var(--mono);color:var(--red);font-size:.9rem}
+    h2.sec-title{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,3.2vw,2.1rem);text-transform:uppercase;letter-spacing:.04em;line-height:1.1;white-space:nowrap}
 
     /* ---------- CARDS ---------- */
     .card{
@@ -159,18 +160,18 @@
     }
     .card:hover{border-color:var(--red);transform:translateY(-4px)}
     .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);box-shadow:0 0 14px var(--red)}
-    .card h3{font-family:var(--display);font-size:1.6rem;text-transform:uppercase;margin-bottom:6px}
+    .card h3{font-family:var(--display);font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
     .muted{color:var(--muted)}
 
-    .tag{display:inline-block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border:1px solid var(--red);color:var(--red);margin-bottom:12px}
+    .tag{display:inline-block;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border:1px solid var(--red);color:var(--red);margin-bottom:12px}
     .tag.solid{background:var(--red);color:#000;font-weight:700}
 
     .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0}
     .metric{background:#000;border:1px solid var(--line);padding:18px}
-    .metric .val{font-family:var(--display);font-size:1.8rem;color:var(--red);text-shadow:0 0 18px rgba(255,30,45,.5)}
-    .metric .lbl{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+    .metric .val{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--red);text-shadow:0 0 18px rgba(255,30,45,.5)}
+    .metric .lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 
-    .bar-row{display:grid;grid-template-columns:120px 1fr 110px;gap:14px;align-items:center;margin:12px 0;font-family:var(--mono);font-size:.82rem}
+    .bar-row{display:grid;grid-template-columns:120px 1fr 110px;gap:14px;align-items:center;margin:12px 0;font-family:var(--mono);font-size:.9rem}
     .bar{height:12px;background:#1a0a0c;border:1px solid var(--line);position:relative;overflow:hidden}
     .bar span{
       position:absolute;inset:0 auto 0 0;width:0;
@@ -180,15 +181,62 @@
     }
     .reveal.in .bar span{width:var(--w)}
 
-    h4.sub{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-top:26px}
+    h4.sub{font-family:var(--mono);font-weight:400;font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-top:26px}
     ul.steps{list-style:none;margin-top:8px}
     ul.steps li{position:relative;padding:9px 0 9px 26px;color:var(--muted);border-bottom:1px dashed var(--line)}
     ul.steps li::before{content:"▸";position:absolute;left:0;color:var(--red)}
 
+    /* ---------- CONTRIBUTIONS ---------- */
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+    .tile{background:#000;border:1px solid var(--line);padding:16px 18px;position:relative}
+    .tile::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-right:2px solid var(--red);border-bottom:2px solid var(--red)}
+    .tile .v{font-family:var(--display);font-weight:700;font-size:1.6rem;color:var(--text);line-height:1.1}
+    .tile .v.red{color:var(--red);text-shadow:0 0 16px rgba(255,30,45,.45)}
+    .tile .l{font-family:var(--mono);font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+
+    .heat-wrap{overflow-x:auto;padding:6px 2px 10px}
+    .heat{
+      display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;
+      grid-auto-columns:12px;gap:3px;min-width:max-content;
+    }
+    .heat div{width:12px;height:12px;border-radius:2px;background:#17090c;transition:transform .15s}
+    .heat div:hover{transform:scale(1.4);outline:1px solid var(--text)}
+    .heat .empty{background:transparent}
+    .l1{background:#4a0b13 !important}
+    .l2{background:#8a0f1c !important}
+    .l3{background:#d0142a !important}
+    .l4{background:var(--red) !important;box-shadow:0 0 8px rgba(255,30,45,.6)}
+
+    .heat-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+    .legend{display:flex;align-items:center;gap:4px}
+    .legend i{display:block;width:11px;height:11px;border-radius:2px}
+
+    .mbars{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:end;height:130px;margin-top:26px;border-bottom:1px solid var(--line)}
+    .mbar{height:100%;display:flex;align-items:flex-end}
+    .mbar i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--red),var(--red-2));box-shadow:0 0 10px rgba(255,30,45,.35);transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+    .mlabels{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:8px;font-family:var(--mono);font-size:.74rem;color:var(--muted);text-align:center}
+    .status{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:14px}
+
+    /* ---------- GITHUB STATS ---------- */
+    .gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .gh-grid .full{grid-column:1 / -1}
+    .frame{
+      position:relative;background:#000;border:1px solid var(--line);padding:30px 14px 14px;
+      clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+      transition:border-color .3s;
+    }
+    .frame:hover{border-color:var(--red)}
+    .frame::before{
+      content:attr(data-label);position:absolute;top:8px;left:14px;
+      font-family:var(--mono);font-size:.74rem;color:var(--red);letter-spacing:.12em;text-transform:uppercase;
+    }
+    .frame img{display:block;width:100%;height:auto}
+    .frame.center img{margin:0 auto;max-width:520px}
+
     /* ---------- SKILLS ---------- */
     .chips{display:flex;flex-wrap:wrap;gap:12px}
     .chip{
-      font-family:var(--mono);padding:12px 18px;border:1px solid var(--line);background:#0a0a0a;
+      font-family:var(--mono);font-size:.95rem;padding:12px 18px;border:1px solid var(--line);background:#0a0a0a;
       transition:background .2s,color .2s,border-color .2s,transform .2s;
     }
     .chip:hover{background:var(--red);color:#000;border-color:var(--red);transform:translateY(-3px)}
@@ -204,17 +252,17 @@
     .runner canvas{display:block;image-rendering:pixelated}
     @keyframes run{to{left:calc(100% - 80px)}}
 
-    /* ---------- EDUCATION / CONTACT ---------- */
+    /* ---------- CONTACT ---------- */
     .contact{display:grid;gap:12px}
     .contact a{
-      display:flex;justify-content:space-between;align-items:center;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
       padding:16px 22px;border:1px solid var(--line);background:#080808;
-      color:var(--text);font-family:var(--mono);transition:.2s;
+      color:var(--text);font-family:var(--mono);font-size:.95rem;transition:.2s;
     }
     .contact a:hover{border-color:var(--red);background:#140304;text-decoration:none;padding-left:30px}
     .contact a span:last-child{color:var(--red)}
 
-    footer{padding:34px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:center}
+    footer{padding:34px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--muted);text-align:center;letter-spacing:.06em}
 
     /* ---------- REVEAL ---------- */
     .reveal{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s ease}
@@ -226,12 +274,14 @@
       .stage{height:380px}
       nav ul{display:none}
       h2.sec-title{white-space:normal}
+      .gh-grid{grid-template-columns:1fr}
     }
     @media(max-width:600px){
       .bar-row{grid-template-columns:90px 1fr 80px}
-      .bubble{max-width:170px;font-size:.7rem;left:6%}
+      .bubble{max-width:170px;font-size:.78rem;left:6%}
       .bot{right:4%}
       .card{padding:26px}
+      .mlabels{font-size:.6rem}
     }
     @media (prefers-reduced-motion: reduce){
       *{animation:none!important;transition:none!important}
@@ -253,10 +303,10 @@
       <a class="logo" href="#top">HS<span>_</span></a>
       <ul>
         <li><a href="#work">Work</a></li>
+        <li><a href="#activity">Activity</a></li>
         <li><a href="#oss">Open Source</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#web3">Web3</a></li>
-        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -264,7 +314,7 @@
 
   <main>
 
-    <!-- 1. INTRO -->
+    <!-- HERO -->
     <header class="hero" id="top">
       <div class="container hero-grid">
         <div>
@@ -276,14 +326,16 @@
           <p class="intro">
             B.Tech AI/ML student building <b>LLM systems from scratch in C++</b>, plus web3 community and content work.
           </p>
+
+          <div class="hero-counter">
+            <span class="num" id="hero-total">0</span>
+            <span class="lbl">contributions<br />in 2026</span>
+          </div>
+
           <div class="btns">
             <a class="btn primary" href="https://github.com/harshvardhan-shelke" target="_blank" rel="noopener">GitHub ↗</a>
             <a class="btn" href="https://www.linkedin.com/in/harshvardhanshelke/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn" href="#contact">Get in touch</a>
-          </div>
-          <div class="stats">
-            <img src="https://github-readme-stats.vercel.app/api?username=harshvardhan-shelke&show_icons=true&hide_border=true&bg_color=050505&title_color=ff1e2d&icon_color=ff1e2d&text_color=f2f2f2&ring_color=ff1e2d" alt="GitHub stats" />
-            <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=harshvardhan-shelke&layout=compact&hide_border=true&bg_color=050505&title_color=ff1e2d&text_color=f2f2f2" alt="Top languages" />
           </div>
         </div>
 
@@ -311,7 +363,7 @@
       </div>
     </div>
 
-    <!-- 2. FLAGSHIP PROJECT -->
+    <!-- 01 FLAGSHIP -->
     <section id="work">
       <div class="container">
         <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">Flagship</h2></div>
@@ -364,10 +416,76 @@
       </div>
     </section>
 
-    <!-- 3. OPEN SOURCE -->
+    <!-- 02 ACTIVITY (live contributions + commits) -->
+    <section id="activity">
+      <div class="container">
+        <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Activity 2026</h2></div>
+
+        <div class="card reveal">
+          <div class="tiles">
+            <div class="tile"><div class="v red" id="t-total">—</div><div class="l">Contributions</div></div>
+            <div class="tile"><div class="v" id="t-commits">—</div><div class="l">Commits</div></div>
+            <div class="tile"><div class="v" id="t-active">—</div><div class="l">Active days</div></div>
+            <div class="tile"><div class="v" id="t-streak">—</div><div class="l">Longest streak</div></div>
+            <div class="tile"><div class="v" id="t-cur">—</div><div class="l">Current streak</div></div>
+            <div class="tile"><div class="v" id="t-best">—</div><div class="l">Best day</div></div>
+          </div>
+
+          <div class="heat-wrap">
+            <div class="heat" id="heatmap" aria-label="Contribution heatmap for 2026"></div>
+          </div>
+
+          <div class="heat-foot">
+            <span id="hm-range">Jan – Dec 2026</span>
+            <span class="legend">
+              Less&nbsp;
+              <i style="background:#17090c"></i><i style="background:#4a0b13"></i><i style="background:#8a0f1c"></i><i style="background:#d0142a"></i><i style="background:var(--red)"></i>
+              &nbsp;More
+            </span>
+          </div>
+
+          <div class="mbars" id="mbars"></div>
+          <div class="mlabels">
+            <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
+            <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+          </div>
+
+          <p class="status" id="status">Loading live data from GitHub…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 GITHUB STATS -->
+    <section id="stats">
+      <div class="container">
+        <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">GitHub Stats</h2></div>
+
+        <div class="gh-grid reveal">
+          <div class="frame full" data-label="// stats.all_time">
+            <img loading="lazy"
+                 src="https://github-readme-stats.vercel.app/api?username=harshvardhan-shelke&show_icons=true&include_all_commits=true&hide_border=true&border_radius=0&bg_color=000000&title_color=ff1e2d&icon_color=ff1e2d&text_color=f2f2f2&ring_color=ff1e2d&line_color=2a0c10"
+                 alt="GitHub stats for harshvardhan-shelke" />
+          </div>
+
+          <div class="frame" data-label="// streak.live">
+            <img loading="lazy"
+                 src="https://streak-stats.demolab.com/?user=harshvardhan-shelke&hide_border=true&background=000000&ring=ff1e2d&fire=ff1e2d&currStreakLabel=ff1e2d&stroke=2a0c10&border=2a0c10&sideNums=f2f2f2&currStreakNum=f2f2f2&sideLabels=9b9b9b&dates=9b9b9b"
+                 alt="GitHub streak" />
+          </div>
+
+          <div class="frame" data-label="// languages.top">
+            <img loading="lazy"
+                 src="https://github-readme-stats.vercel.app/api/top-langs/?username=harshvardhan-shelke&layout=compact&langs_count=8&hide_border=true&border_radius=0&bg_color=000000&title_color=ff1e2d&text_color=f2f2f2"
+                 alt="Top languages" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 OPEN SOURCE -->
     <section id="oss">
       <div class="container">
-        <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Open Source</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">Open Source</h2></div>
 
         <div class="card reveal">
           <!-- Change to "Merged" once #648 lands -->
@@ -385,10 +503,10 @@
     </section>
 
     <!--
-      4. OTHER PROJECTS: uncomment once the NFT is published on GitHub and working.
+      MORE BUILDS: uncomment once the NFT is published on GitHub and working.
       <section id="projects">
         <div class="container">
-          <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">More Builds</h2></div>
+          <div class="sec-head reveal"><span class="sec-num">05</span><h2 class="sec-title">More Builds</h2></div>
           <div class="card reveal">
             <h3>Member Badge NFT</h3>
             <p class="muted">Soulbound member-badge NFT on Base Sepolia.</p>
@@ -398,10 +516,10 @@
       </section>
     -->
 
-    <!-- 5. SKILLS -->
+    <!-- 05 SKILLS -->
     <section id="skills">
       <div class="container">
-        <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">Skills</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">06</span><h2 class="sec-title">Skills</h2></div>
         <div class="chips reveal">
           <span class="chip">Python</span>
           <span class="chip">C / C++</span>
@@ -413,10 +531,10 @@
       </div>
     </section>
 
-    <!-- 6. WEB3 & COMMUNITY -->
+    <!-- 06 WEB3 -->
     <section id="web3">
       <div class="container">
-        <div class="sec-head reveal"><span class="sec-num">05</span><h2 class="sec-title">Web3 & Community</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">07</span><h2 class="sec-title">Web3 & Community</h2></div>
         <div class="card reveal">
           <p class="muted">
             I run <strong style="color:var(--text)">TW3 (Turismo Web3)</strong>, a gaming community in web3.
@@ -429,10 +547,10 @@
       </div>
     </section>
 
-    <!-- 7. EDUCATION -->
+    <!-- 07 EDUCATION -->
     <section id="education">
       <div class="container">
-        <div class="sec-head reveal"><span class="sec-num">06</span><h2 class="sec-title">Education</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">08</span><h2 class="sec-title">Education</h2></div>
         <div class="card reveal">
           <span class="tag">Degree</span>
           <h3>B.Tech · AI & ML</h3>
@@ -442,10 +560,10 @@
       </div>
     </section>
 
-    <!-- 8. CONTACT -->
+    <!-- 08 CONTACT -->
     <section id="contact">
       <div class="container">
-        <div class="sec-head reveal"><span class="sec-num">07</span><h2 class="sec-title">Contact</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">09</span><h2 class="sec-title">Contact</h2></div>
         <div class="contact reveal">
           <a href="https://x.com/githarshvardhan" target="_blank" rel="noopener"><span>X / Twitter</span><span>@githarshvardhan ↗</span></a>
           <a href="https://www.linkedin.com/in/harshvardhanshelke/" target="_blank" rel="noopener"><span>LinkedIn</span><span>harshvardhanshelke ↗</span></a>
@@ -463,9 +581,16 @@
   </footer>
 
   <script>
-    /* ---------- PIXEL SPRITES ---------- */
-    // Edit these grids to change the characters. Each letter maps to a color in the palette.
+    /* ============================================================
+       CONFIG
+       ============================================================ */
+    const USER = 'harshvardhan-shelke';
+    const YEAR = 2026;
+    const FALLBACK_TOTAL = 278;   // shown if the live feed fails
 
+    /* ============================================================
+       PIXEL SPRITES
+       ============================================================ */
     const CODER_PAL = { K:'#050505', B:'#2a1a12', S:'#f2c49b', H:'#ff1e2d', h:'#7a0010', D:'#262626', W:'#ffffff' };
     const CODER_OPEN = [
       "...KKKKKK...",
@@ -483,7 +608,6 @@
       ".KDDK..KDDK.",
       ".KWWK..KWWK."
     ];
-    // Same frame with closed eyes, used for blinking.
     const CODER_BLINK = CODER_OPEN.map((row, i) => i === 4 ? ".KSSSSSSSSK." : row);
 
     const BOT_PAL = { K:'#050505', R:'#ff1e2d', r:'#8a0010', D:'#262626', W:'#ffffff' };
@@ -511,10 +635,7 @@
       ctx.clearRect(0, 0, w, h);
       grid.forEach((row, y) => {
         [...row].forEach((c, x) => {
-          if (pal[c]) {
-            ctx.fillStyle = pal[c];
-            ctx.fillRect(x, y, 1, 1);
-          }
+          if (pal[c]) { ctx.fillStyle = pal[c]; ctx.fillRect(x, y, 1, 1); }
         });
       });
     }
@@ -523,8 +644,6 @@
     const coderScale = +coderCanvas.dataset.scale;
     const paintCoder = grid => drawSprite(coderCanvas, grid, CODER_PAL, coderScale);
     paintCoder(CODER_OPEN);
-
-    // Blink every few seconds
     setInterval(() => {
       paintCoder(CODER_BLINK);
       setTimeout(() => paintCoder(CODER_OPEN), 140);
@@ -534,29 +653,172 @@
       drawSprite(c, BOT, BOT_PAL, +c.dataset.scale);
     });
 
-    /* ---------- TYPING EFFECT ---------- */
+    /* ============================================================
+       TYPING EFFECT
+       ============================================================ */
     const phrase = './llm-engine --bench';
     const typedEl = document.getElementById('typed');
     let idx = 0;
     function typeLoop() {
       typedEl.textContent = phrase.slice(0, idx);
       idx++;
-      if (idx <= phrase.length) {
-        setTimeout(typeLoop, 90);
-      } else {
-        setTimeout(() => { idx = 0; typeLoop(); }, 2400);
-      }
+      if (idx <= phrase.length) setTimeout(typeLoop, 90);
+      else setTimeout(() => { idx = 0; typeLoop(); }, 2400);
     }
     typeLoop();
 
-    /* ---------- CURSOR SPOTLIGHT ---------- */
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function countUp(el, to, ms = 1600) {
+      const start = performance.now();
+      const step = now => {
+        const p = Math.min((now - start) / ms, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       LIVE CONTRIBUTIONS (calendar data for the year)
+       Source: github-contributions-api.jogruber.de (public, no key)
+       ============================================================ */
+    const LEVEL_MAX = 4;
+
+    async function loadContributions() {
+      const status = document.getElementById('status');
+      try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=${YEAR}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        const days = data.contributions.filter(d => d.date.startsWith(String(YEAR)));
+        const sum = days.reduce((s, d) => s + d.count, 0);
+        const total = Number(data.total?.[YEAR]) || sum;
+
+        renderHeatmap(days);
+        renderStats(days, total);
+        countUp(document.getElementById('hero-total'), total);
+        status.textContent = 'Live data · GitHub contribution calendar';
+      } catch (err) {
+        console.warn('Contribution feed failed:', err);
+        countUp(document.getElementById('hero-total'), FALLBACK_TOTAL);
+        countUp(document.getElementById('t-total'), FALLBACK_TOTAL);
+        status.textContent = 'Live feed unavailable. Showing saved total.';
+      }
+    }
+
+    function renderHeatmap(days) {
+      const grid = document.getElementById('heatmap');
+      grid.innerHTML = '';
+
+      // Pad the first week so each column starts on Sunday.
+      const offset = new Date(days[0].date + 'T00:00:00').getDay();
+      for (let i = 0; i < offset; i++) {
+        const e = document.createElement('div');
+        e.className = 'empty';
+        grid.appendChild(e);
+      }
+
+      days.forEach(d => {
+        const cell = document.createElement('div');
+        cell.className = `l${Math.min(d.level, LEVEL_MAX)}`;
+        if (d.level === 0) cell.className = '';
+        cell.title = `${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}`;
+        grid.appendChild(cell);
+      });
+    }
+
+    function renderStats(days, total) {
+      const today = new Date().toISOString().slice(0, 10);
+      const past = days.filter(d => d.date <= today);
+
+      // Active days
+      const active = days.filter(d => d.count > 0).length;
+
+      // Longest streak
+      let longest = 0, run = 0;
+      days.forEach(d => {
+        if (d.count > 0) { run++; longest = Math.max(longest, run); }
+        else run = 0;
+      });
+
+      // Current streak (today may not have activity yet, so skip it if empty)
+      let current = 0;
+      for (let i = past.length - 1; i >= 0; i--) {
+        if (past[i].count > 0) current++;
+        else if (i === past.length - 1) continue;
+        else break;
+      }
+
+      // Best day
+      const best = days.reduce((a, b) => (b.count > a.count ? b : a), days[0]);
+
+      // Monthly totals
+      const months = Array(12).fill(0);
+      days.forEach(d => { months[+d.date.slice(5, 7) - 1] += d.count; });
+      const maxMonth = Math.max(...months, 1);
+
+      const mbars = document.getElementById('mbars');
+      mbars.innerHTML = '';
+      months.forEach(v => {
+        const wrap = document.createElement('div');
+        wrap.className = 'mbar';
+        const bar = document.createElement('i');
+        wrap.appendChild(bar);
+        wrap.title = `${v} contributions`;
+        mbars.appendChild(wrap);
+        requestAnimationFrame(() => {
+          bar.style.height = (v / maxMonth * 100) + '%';
+        });
+      });
+
+      document.getElementById('t-active').textContent = active;
+      document.getElementById('t-streak').textContent = longest + 'd';
+      document.getElementById('t-cur').textContent = current + 'd';
+      document.getElementById('t-best').textContent = best.count;
+      document.getElementById('t-best').title = best.date;
+      countUp(document.getElementById('t-total'), total);
+    }
+
+    /* ============================================================
+       COMMITS (search API, counts commits authored in YEAR)
+       Unauthenticated limit is about 10 requests/min, so fail softly.
+       ============================================================ */
+    async function loadCommits() {
+      const el = document.getElementById('t-commits');
+      try {
+        const q = `author:${USER} committer-date:${YEAR}-01-01..${YEAR}-12-31`;
+        const res = await fetch(`https://api.github.com/search/commits?q=${encodeURIComponent(q)}&per_page=1`, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        countUp(el, json.total_count);
+      } catch (err) {
+        console.warn('Commit count failed:', err);
+        el.textContent = '—';
+        el.title = 'Live commit count unavailable (API rate limit)';
+      }
+    }
+
+    loadContributions();
+    loadCommits();
+
+    /* ============================================================
+       CURSOR SPOTLIGHT
+       ============================================================ */
     addEventListener('mousemove', e => {
       const root = document.documentElement.style;
       root.setProperty('--mx', e.clientX + 'px');
       root.setProperty('--my', e.clientY + 'px');
     });
 
-    /* ---------- SCROLL REVEAL ---------- */
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) {
